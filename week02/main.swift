@@ -148,9 +148,16 @@ check("演習2 2人の合計は154点", foundTotal == 154)
 
 func judge(name: String, in table: [String: Int]) -> String {
     // ここに書く
-    
-    return "（まだ書いていません）"
+    guard let score = table[name] else {
+        return "名簿にありません"
+    }
+    if score >= 60 {
+        return "合格"
+    } else {
+        return "再テスト"
+    }
 }
+
 
 check("演習3 山田一郎は合格", judge(name: "山田一郎", in: scoreOf) == "合格")
 check("演習3 電子花子は再テスト", judge(name: "電子花子", in: scoreOf) == "再テスト")
@@ -243,11 +250,12 @@ if let score = scoreOf[student] {
     print("名簿にありません")
 }
 
- let member = "グエン・アン"
+let member = "グエン・アン"
 if let score = scoreOf[member] {
     print("\(member)は\(score)点です")
 } else {
     print("\(member)は名簿にありません")
 }
 // グエン・アンは72点です
+
 
