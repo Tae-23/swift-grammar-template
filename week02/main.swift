@@ -1,6 +1,3 @@
-// week02 の演習を終えた main.swift を、このファイルに Upload files で上書きしてください。
-// 教材コードは swift-grammar-code の week02/main.swift を Raw 表示から全選択コピーして Xcode に貼ります。
-
 // week02: Optional
 // このプログラムは、week01 で作った名簿（名前から点数を引く辞書）を使って、
 // 名簿に載っている人と載っていない人を、落ちないように扱います。
@@ -135,6 +132,12 @@ let wanted = ["電子太郎", "鈴木", "グエン・アン", "田中"]
 var found: [String] = []
 var foundTotal = 0
 // ここに書く
+for name in wanted {
+    if let score = scoreOf[name] {
+        found.append(name)
+        foundTotal += score
+    }
+}
 
 check("演習2 見つかったのは2名", found.count == 2)
 check("演習2 並び順は wanted のまま", found == ["電子太郎", "グエン・アン"])
@@ -145,6 +148,7 @@ check("演習2 2人の合計は154点", foundTotal == 154)
 
 func judge(name: String, in table: [String: Int]) -> String {
     // ここに書く
+    
     return "（まだ書いていません）"
 }
 
@@ -201,6 +205,15 @@ if let score = scoreOf["山田一郎"] {
     print("山田一郎は名簿にありません")
 }
 
+let friend = "佐藤みなみ"
+if let score = scoreOf[friend] {
+    print("\(friend)は\(score)点です")
+} else {
+    print("\(friend)は名簿にありません")
+}
+// 佐藤みなみは60点です
+
+
 // 練習２
 let who = "田中"
 if let score = scoreOf[who] {
@@ -208,6 +221,15 @@ if let score = scoreOf[who] {
 } else {
     print("\(who)は名簿にありません")
 }
+
+let guest = "高橋"
+if let score = scoreOf[guest] {
+    print("\(guest)は \(score)点です")
+} else {
+    print("\(guest)は名簿にありません")
+}
+// 高橋は名簿にありません
+
 
 // 練習３
 let student = "電子花子"
@@ -220,3 +242,12 @@ if let score = scoreOf[student] {
 } else {
     print("名簿にありません")
 }
+
+ let member = "グエン・アン"
+if let score = scoreOf[member] {
+    print("\(member)は\(score)点です")
+} else {
+    print("\(member)は名簿にありません")
+}
+// グエン・アンは72点です
+
