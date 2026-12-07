@@ -93,4 +93,95 @@ func group(score: Int) -> String {
 }
 print(group(score: 72)) // 上位
 
+// funcとif letの組み合わせ
+// STEP1:
+func findScore(name: String) -> Int? {
+    return scoreOf[name]
+}
+
+// STEP2
+let guest = "鈴木"
+if let score = findScore(name: guest) {
+    print("\(guest)は\(score)点です")
+} else {
+    print("\(guest)は名簿にいません")
+}
+
+// STEP3
+let guestPoint = findScore(name: guest) ?? 0
+print(guestPoint)
+
+
+// 練習１
+let nameOf: [Int: String] = [
+    1:"電子太郎",
+    2:"電子花子",
+    3:"山田一郎"
+]
+func findName(number: Int) -> String? {
+    return nameOf[number]
+}
+print(findName(number: 2) ?? "いません") // 電子花子
+
+// 練習２
+if let found = findName(number: 9) {
+    print("9番は\(found)です")
+} else {
+    print("9番はいません")
+}
+// 9番は、いません
+
+
+
+// STEP4
+func describe(name: String) -> String {
+    guard let score = scoreOf[name] else {
+        return"\(name)は名簿にありません"
+    }
+    return"\(name)は\(score)点です"
+}
+print(describe(name: "山田一郎")) // 山田一郎は91点です
+
+func describe2 (name: String) -> String {
+    if let score = scoreOf[name] {
+        return "\(name)は\(score)点です"
+    }
+    return "\(name)は名簿にありません"
+}
+
+
+// 練習３
+func callName(number: Int) -> String {
+    guard let found = nameOf[number] else {
+        return "\(number)番は、いません"
+    }
+    return "\(number)番は\(found)です"
+}
+print(callName(number: 3)) // 3番は山田一郎です
+print(callName(number: 9)) // 9番は、いません
+
+// 演習
+// STEP1
+func judge(name: String) -> String {
+    guard let score = scoreOf[name] else {
+        return "名簿にありません"
+    }
+    if score >= 60 {
+        return "合格"
+    }
+    return "再テスト"
+}
+
+// STEP2: 以下check関数を出し教材以下らコピペする
+// week03 演習: judge(name:) のチェック
+//
+// 使い方
+//   1. 先に、授業メモの「演習」の関数 judge(name:) を、main.swift の一番下に書く
+//   2. このファイルの内容をすべてコピーして、main.swift の一番下（書いた関数の下）に貼り付ける
+//   3. ⌘R で実行する。最後の4行が全部 OK になれば完成
+
+check("演習 山田一郎は合格", judge(name: "山田一郎") == "合格")
+check("演習 電子花子は再テスト", judge(name: "電子花子") == "再テスト")
+check("演習 佐藤みなみは合格", judge(name: "佐藤みなみ") == "合格")
+check("演習 鈴木は名簿にありません", judge(name: "鈴木") == "名簿にありません")
 
